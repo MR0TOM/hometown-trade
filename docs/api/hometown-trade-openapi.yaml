@@ -1,0 +1,2508 @@
+openapi: 3.0.1
+info:
+  title: 洛邑风物 · 洛阳特色产品交易平台 API
+  description: Spring Boot 3 + MyBatis-Plus + MySQL 8 实现的课程设计接口文档
+  contact:
+    name: 计科 241 课程设计小组
+  version: 1.0.0
+servers:
+- url: http://127.0.0.1:8080
+  description: Generated server url
+security:
+- bearerAuth: []
+tags:
+- name: 认证
+  description: 注册、登录、验证码
+paths:
+  /api/user/profile:
+    get:
+      tags:
+      - 用户中心
+      summary: 查询个人资料
+      operationId: profile
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RUserVO'
+    put:
+      tags:
+      - 用户中心
+      summary: 修改个人资料
+      operationId: update
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserVO'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/user/password:
+    put:
+      tags:
+      - 用户中心
+      summary: 修改密码
+      operationId: password
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordDTO'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/seller/shop:
+    get:
+      tags:
+      - 商家中心
+      summary: 我的店铺
+      operationId: myShop
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RShop'
+    put:
+      tags:
+      - 商家中心
+      summary: 修改店铺资料
+      operationId: updateShop
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShopSaveDTO'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/seller/reviews/{id}/reply:
+    put:
+      tags:
+      - 评价
+      summary: 商家回复评价
+      operationId: reply
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/seller/products/{id}/status:
+    put:
+      tags:
+      - 商家中心
+      summary: 上架/下架商品
+      operationId: updateProductStatus
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: status
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/categories/{id}:
+    put:
+      tags:
+      - 商品分类
+      summary: 修改分类
+      operationId: update_1
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Category'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+    delete:
+      tags:
+      - 商品分类
+      summary: 删除分类
+      operationId: delete
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/cart/{id}:
+    put:
+      tags:
+      - 购物车
+      summary: 修改数量或勾选状态
+      operationId: update_2
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: quantity
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: checked
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+    delete:
+      tags:
+      - 购物车
+      summary: 删除购物车行
+      operationId: delete_1
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/admin/users/{id}/status:
+    put:
+      tags:
+      - 平台后台
+      summary: 启用/禁用用户
+      operationId: userStatus
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: status
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/admin/shops/{id}/audit:
+    put:
+      tags:
+      - 平台后台
+      summary: 店铺审核
+      operationId: auditShop
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuditDTO'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/admin/products/{id}/audit:
+    put:
+      tags:
+      - 平台后台
+      summary: 商品审核
+      operationId: auditProduct
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuditDTO'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/admin/orders/{id}/refund:
+    put:
+      tags:
+      - 平台后台
+      summary: 同意退款
+      operationId: refund
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/addresses/{id}:
+    put:
+      tags:
+      - 收货地址
+      summary: 修改地址
+      operationId: update_3
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddressDTO'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+    delete:
+      tags:
+      - 收货地址
+      summary: 删除地址
+      operationId: delete_2
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/addresses/{id}/default:
+    put:
+      tags:
+      - 收货地址
+      summary: 设为默认地址
+      operationId: setDefault
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/upload:
+    post:
+      tags:
+      - 文件上传
+      summary: 上传商品图片
+      operationId: upload
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+              - file
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RString'
+  /api/seller/products:
+    get:
+      tags:
+      - 商家中心
+      summary: 商品管理列表
+      operationId: products_1
+      parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/ProductQuery'
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RPageResultProductVO'
+    post:
+      tags:
+      - 商家中心
+      summary: 新增/编辑商品（提交后进入审核）
+      operationId: saveProduct
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductSaveDTO'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RLong'
+  /api/seller/orders/{id}/ship:
+    post:
+      tags:
+      - 商家中心
+      summary: 发货
+      operationId: ship
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/reviews:
+    post:
+      tags:
+      - 评价
+      summary: 发表评价
+      operationId: create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewCreateDTO'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/orders:
+    get:
+      tags:
+      - 订单
+      summary: 我的订单
+      operationId: page_2
+      parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/OrderQuery'
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RPageResultOrderVO'
+    post:
+      tags:
+      - 订单
+      summary: 创建订单（购物车结算或立即购买，跨店铺自动拆单）
+      operationId: create_1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCreateDTO'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RListLong'
+  /api/orders/{id}/refund:
+    post:
+      tags:
+      - 订单
+      summary: 申请退款
+      operationId: refund_1
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/orders/{id}/pay:
+    post:
+      tags:
+      - 订单
+      summary: 模拟支付
+      operationId: pay
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/orders/{id}/confirm:
+    post:
+      tags:
+      - 订单
+      summary: 确认收货
+      operationId: confirm
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/orders/{id}/cancel:
+    post:
+      tags:
+      - 订单
+      summary: 取消订单
+      operationId: cancel
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/favorites/{productId}:
+    post:
+      tags:
+      - 收藏
+      summary: 收藏商品
+      operationId: add
+      parameters:
+      - name: productId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+    delete:
+      tags:
+      - 收藏
+      summary: 取消收藏
+      operationId: remove
+      parameters:
+      - name: productId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/categories:
+    get:
+      tags:
+      - 商品分类
+      summary: 分类树（前台）
+      operationId: tree
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RListCategoryVO'
+    post:
+      tags:
+      - 商品分类
+      summary: 新增/修改分类
+      operationId: save
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Category'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/cart:
+    get:
+      tags:
+      - 购物车
+      summary: 购物车列表
+      operationId: list_1
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RListCartItemVO'
+    post:
+      tags:
+      - 购物车
+      summary: 加入购物车
+      operationId: add_1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartAddDTO'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+    delete:
+      tags:
+      - 购物车
+      summary: 清空购物车
+      operationId: clear
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/auth/register:
+    post:
+      tags:
+      - 认证
+      summary: 注册（买家/商家）
+      operationId: register
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterDTO'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RLoginVO'
+  /api/auth/logout:
+    post:
+      tags:
+      - 认证
+      summary: 退出登录（前端清除 token 即可）
+      operationId: logout
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/auth/login:
+    post:
+      tags:
+      - 认证
+      summary: 登录
+      operationId: login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginDTO'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RLoginVO'
+  /api/addresses:
+    get:
+      tags:
+      - 收货地址
+      summary: 地址列表
+      operationId: list_2
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RListAddress'
+    post:
+      tags:
+      - 收货地址
+      summary: 新增地址
+      operationId: add_2
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddressDTO'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+  /api/shops:
+    get:
+      tags:
+      - 店铺
+      summary: 店铺列表
+      operationId: page
+      parameters:
+      - name: pageNum
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 8
+      - name: keyword
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RPageResultShop'
+  /api/shops/{id}:
+    get:
+      tags:
+      - 店铺
+      summary: 店铺详情
+      operationId: detail
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RShop'
+  /api/shops/{id}/products:
+    get:
+      tags:
+      - 店铺
+      summary: 店铺在售商品
+      operationId: products
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: pageNum
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 12
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RPageResultProductVO'
+  /api/seller/stats:
+    get:
+      tags:
+      - 商家中心
+      summary: 店铺经营数据
+      operationId: stats
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RStatsVO'
+  /api/seller/reviews:
+    get:
+      tags:
+      - 评价
+      summary: 商家收到的评价
+      operationId: pageBySeller
+      parameters:
+      - name: pageNum
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RPageResultReviewVO'
+  /api/seller/orders:
+    get:
+      tags:
+      - 商家中心
+      summary: 店铺订单
+      operationId: orders
+      parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/OrderQuery'
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RPageResultOrderVO'
+  /api/seller/orders/{id}:
+    get:
+      tags:
+      - 商家中心
+      summary: 订单详情（商家视角）
+      operationId: orderDetail
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ROrderVO'
+  /api/products:
+    get:
+      tags:
+      - 商品浏览
+      summary: 商品分页检索（关键词/分类/价格区间/排序）
+      operationId: page_1
+      parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/ProductQuery'
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RPageResultProductVO'
+  /api/products/{productId}/reviews:
+    get:
+      tags:
+      - 评价
+      summary: 商品评价列表
+      operationId: pageByProduct
+      parameters:
+      - name: productId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: pageNum
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 5
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RPageResultReviewVO'
+  /api/products/{id}:
+    get:
+      tags:
+      - 商品浏览
+      summary: 商品详情
+      operationId: detail_1
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RProductVO'
+  /api/products/hot:
+    get:
+      tags:
+      - 商品浏览
+      summary: 热销商品
+      operationId: hot
+      parameters:
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 8
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RListProductVO'
+  /api/orders/{id}:
+    get:
+      tags:
+      - 订单
+      summary: 订单详情
+      operationId: detail_2
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ROrderVO'
+  /api/home:
+    get:
+      tags:
+      - 首页聚合
+      summary: 首页数据：分类、热销商品、推荐店铺
+      operationId: home
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RMapStringObject'
+  /api/favorites:
+    get:
+      tags:
+      - 收藏
+      summary: 我的收藏
+      operationId: list
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RListCartItemVO'
+  /api/categories/all:
+    get:
+      tags:
+      - 商品分类
+      summary: 全部分类（后台平铺）
+      operationId: all
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RListCategory'
+  /api/auth/me:
+    get:
+      tags:
+      - 认证
+      summary: 当前登录用户
+      operationId: me
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RUserVO'
+  /api/auth/captcha:
+    get:
+      tags:
+      - 认证
+      summary: 获取图形验证码
+      operationId: captcha
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RCaptchaVO'
+  /api/admin/users:
+    get:
+      tags:
+      - 平台后台
+      summary: 用户列表
+      operationId: users
+      parameters:
+      - name: pageNum
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: keyword
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: roleCode
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RPageResultUserVO'
+  /api/admin/stats:
+    get:
+      tags:
+      - 平台后台
+      summary: 平台数据看板
+      operationId: stats_1
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RStatsVO'
+  /api/admin/shops:
+    get:
+      tags:
+      - 平台后台
+      summary: 店铺列表（含待审核）
+      operationId: shops
+      parameters:
+      - name: pageNum
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: keyword
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RPageResultShop'
+  /api/admin/products:
+    get:
+      tags:
+      - 平台后台
+      summary: 商品列表（含待审核）
+      operationId: products_2
+      parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/ProductQuery'
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RPageResultProductVO'
+  /api/admin/orders:
+    get:
+      tags:
+      - 平台后台
+      summary: 平台订单
+      operationId: orders_1
+      parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/OrderQuery'
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RPageResultOrderVO'
+  /api/seller/products/{id}:
+    delete:
+      tags:
+      - 商家中心
+      summary: 删除商品
+      operationId: deleteProduct
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/RVoid'
+components:
+  schemas:
+    UserVO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        username:
+          type: string
+        nickname:
+          type: string
+        avatar:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        roleCode:
+          type: string
+        status:
+          type: integer
+          format: int32
+        shopId:
+          type: integer
+          format: int64
+        shopName:
+          type: string
+        createTime:
+          type: string
+          format: date-time
+      description: 用户信息（不含密码）
+    RVoid:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          type: object
+          description: 业务数据
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    PasswordDTO:
+      required:
+      - newPassword
+      - oldPassword
+      type: object
+      properties:
+        oldPassword:
+          type: string
+        newPassword:
+          maxLength: 20
+          minLength: 6
+          type: string
+      description: 修改密码参数
+    ShopSaveDTO:
+      required:
+      - city
+      - name
+      - province
+      type: object
+      properties:
+        name:
+          type: string
+        logo:
+          type: string
+        province:
+          type: string
+        city:
+          type: string
+        address:
+          type: string
+        intro:
+          type: string
+      description: 店铺资料参数
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        parentId:
+          type: integer
+          format: int64
+        name:
+          type: string
+        icon:
+          type: string
+        sort:
+          type: integer
+          format: int32
+        status:
+          type: integer
+          format: int32
+    AuditDTO:
+      required:
+      - status
+      type: object
+      properties:
+        status:
+          maximum: 3
+          minimum: 0
+          type: integer
+          description: 1 通过 / 2 下架或禁用 / 3 驳回（仅商品）
+          format: int32
+        remark:
+          type: string
+      description: 审核参数：商品审核、店铺审核共用
+    AddressDTO:
+      required:
+      - city
+      - detail
+      - district
+      - province
+      - receiver
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        receiver:
+          type: string
+        phone:
+          pattern: ^1[3-9]\d{9}$
+          type: string
+        province:
+          type: string
+        city:
+          type: string
+        district:
+          type: string
+        detail:
+          type: string
+        isDefault:
+          type: integer
+          format: int32
+      description: 收货地址参数
+    RString:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          type: string
+          description: 业务数据
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    ProductSaveDTO:
+      required:
+      - categoryId
+      - name
+      - origin
+      - price
+      - stock
+      - unit
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        categoryId:
+          type: integer
+          format: int64
+        name:
+          maxLength: 60
+          minLength: 0
+          type: string
+        subtitle:
+          maxLength: 80
+          minLength: 0
+          type: string
+        mainImage:
+          type: string
+        price:
+          minimum: 0.01
+          exclusiveMinimum: false
+          type: number
+        originalPrice:
+          type: number
+        stock:
+          minimum: 0
+          type: integer
+          format: int32
+        unit:
+          type: string
+        origin:
+          type: string
+        description:
+          type: string
+        images:
+          type: array
+          description: 详情图 url 列表
+          items:
+            type: string
+            description: 详情图 url 列表
+      description: 商家新增/修改商品参数
+    RLong:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          type: integer
+          description: 业务数据
+          format: int64
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    ReviewCreateDTO:
+      required:
+      - content
+      - orderId
+      - productId
+      type: object
+      properties:
+        orderId:
+          type: integer
+          format: int64
+        productId:
+          type: integer
+          format: int64
+        rating:
+          maximum: 5
+          minimum: 1
+          type: integer
+          format: int32
+        content:
+          type: string
+        images:
+          type: string
+      description: 商品评价参数
+    OrderCreateDTO:
+      required:
+      - addressId
+      type: object
+      properties:
+        addressId:
+          type: integer
+          format: int64
+        cartIds:
+          type: array
+          description: 购物车行 id 列表（购物车结算时传）
+          items:
+            type: integer
+            description: 购物车行 id 列表（购物车结算时传）
+            format: int64
+        productId:
+          type: integer
+          description: 立即购买的商品 id
+          format: int64
+        quantity:
+          type: integer
+          description: 立即购买的数量
+          format: int32
+        remark:
+          type: string
+      description: 创建订单参数：购物车结算或立即购买二选一
+    RListLong:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          type: array
+          description: 业务数据
+          items:
+            type: integer
+            description: 业务数据
+            format: int64
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    CartAddDTO:
+      required:
+      - productId
+      type: object
+      properties:
+        productId:
+          type: integer
+          format: int64
+        quantity:
+          maximum: 99
+          minimum: 1
+          type: integer
+          format: int32
+      description: 加入购物车参数
+    RegisterDTO:
+      required:
+      - nickname
+      - password
+      - username
+      type: object
+      properties:
+        username:
+          pattern: ^[a-zA-Z][a-zA-Z0-9_]{3,15}$
+          type: string
+        password:
+          maxLength: 20
+          minLength: 6
+          type: string
+        nickname:
+          maxLength: 20
+          minLength: 0
+          type: string
+        phone:
+          pattern: ^$|^1[3-9]\d{9}$
+          type: string
+        roleCode:
+          type: string
+          description: 注册身份：USER 买家 / SELLER 商家
+          example: USER
+        shopName:
+          type: string
+          description: 店铺名称（商家注册时必填）
+        province:
+          type: string
+          description: 店铺所在地省份
+        city:
+          type: string
+          description: 店铺所在地城市
+        captchaKey:
+          type: string
+        captchaCode:
+          type: string
+      description: 注册参数
+    LoginVO:
+      type: object
+      properties:
+        token:
+          type: string
+        expireSeconds:
+          type: integer
+          format: int64
+        user:
+          $ref: '#/components/schemas/UserVO'
+      description: 登录成功返回：token + 用户信息
+    RLoginVO:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          $ref: '#/components/schemas/LoginVO'
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    LoginDTO:
+      required:
+      - password
+      - username
+      type: object
+      properties:
+        username:
+          type: string
+          description: 用户名
+          example: buyer01
+        password:
+          type: string
+          description: 密码
+          example: '123456'
+        captchaKey:
+          type: string
+          description: 验证码标识
+        captchaCode:
+          type: string
+          description: 验证码
+      description: 登录参数
+    RUserVO:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          $ref: '#/components/schemas/UserVO'
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    PageResultShop:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int64
+        pageNum:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        pages:
+          type: integer
+          format: int32
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/Shop'
+      description: 业务数据
+    RPageResultShop:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          $ref: '#/components/schemas/PageResultShop'
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    Shop:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        ownerId:
+          type: integer
+          format: int64
+        name:
+          type: string
+        logo:
+          type: string
+        province:
+          type: string
+        city:
+          type: string
+        address:
+          type: string
+        intro:
+          type: string
+        status:
+          type: integer
+          format: int32
+        rating:
+          type: number
+        createTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+    RShop:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          $ref: '#/components/schemas/Shop'
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    PageResultProductVO:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int64
+        pageNum:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        pages:
+          type: integer
+          format: int32
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductVO'
+      description: 业务数据
+    ProductVO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        shopId:
+          type: integer
+          format: int64
+        shopName:
+          type: string
+        categoryId:
+          type: integer
+          format: int64
+        categoryName:
+          type: string
+        name:
+          type: string
+        subtitle:
+          type: string
+        mainImage:
+          type: string
+        price:
+          type: number
+        originalPrice:
+          type: number
+        stock:
+          type: integer
+          format: int32
+        sales:
+          type: integer
+          format: int32
+        unit:
+          type: string
+        origin:
+          type: string
+        description:
+          type: string
+        status:
+          type: integer
+          format: int32
+        auditRemark:
+          type: string
+        favorite:
+          type: boolean
+        images:
+          type: array
+          items:
+            type: string
+        createTime:
+          type: string
+          format: date-time
+      description: 商品展示对象
+    RPageResultProductVO:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          $ref: '#/components/schemas/PageResultProductVO'
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    RStatsVO:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          $ref: '#/components/schemas/StatsVO'
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    StatsVO:
+      type: object
+      properties:
+        userCount:
+          type: integer
+          format: int64
+        shopCount:
+          type: integer
+          format: int64
+        productCount:
+          type: integer
+          format: int64
+        orderCount:
+          type: integer
+          format: int64
+        todayOrderCount:
+          type: integer
+          format: int64
+        pendingShopCount:
+          type: integer
+          format: int64
+        pendingProductCount:
+          type: integer
+          format: int64
+        totalAmount:
+          type: number
+        todayAmount:
+          type: number
+        pendingShipCount:
+          type: integer
+          format: int64
+        pendingReviewCount:
+          type: integer
+          format: int64
+      description: 平台/店铺统计数据
+    PageResultReviewVO:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int64
+        pageNum:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        pages:
+          type: integer
+          format: int32
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReviewVO'
+      description: 业务数据
+    RPageResultReviewVO:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          $ref: '#/components/schemas/PageResultReviewVO'
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    ReviewVO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        orderId:
+          type: integer
+          format: int64
+        productId:
+          type: integer
+          format: int64
+        productName:
+          type: string
+        nickname:
+          type: string
+        avatar:
+          type: string
+        rating:
+          type: integer
+          format: int32
+        content:
+          type: string
+        images:
+          type: string
+        reply:
+          type: string
+        createTime:
+          type: string
+          format: date-time
+      description: 评价展示对象
+    ProductQuery:
+      type: object
+      properties:
+        pageNum:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        keyword:
+          type: string
+        categoryId:
+          type: integer
+          format: int64
+        shopId:
+          type: integer
+          format: int64
+        minPrice:
+          type: number
+        maxPrice:
+          type: number
+        sort:
+          type: string
+          description: 排序：default / sales / priceAsc / priceDesc / newest
+        status:
+          type: integer
+          description: 商品状态，后台使用：0 待审核 1 上架 2 下架 3 驳回
+          format: int32
+      description: 商品列表查询条件
+    OrderQuery:
+      type: object
+      properties:
+        pageNum:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        status:
+          type: integer
+          description: 订单状态，不传表示全部
+          format: int32
+        orderNo:
+          type: string
+          description: 订单号模糊查询
+      description: 订单列表查询条件
+    Item:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        productId:
+          type: integer
+          format: int64
+        productName:
+          type: string
+        productImage:
+          type: string
+        price:
+          type: number
+        quantity:
+          type: integer
+          format: int32
+        subtotal:
+          type: number
+        reviewed:
+          type: boolean
+      description: 订单内商品明细
+    OrderVO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        orderNo:
+          type: string
+        shopId:
+          type: integer
+          format: int64
+        shopName:
+          type: string
+        status:
+          type: integer
+          format: int32
+        statusText:
+          type: string
+        totalAmount:
+          type: number
+        payAmount:
+          type: number
+        freight:
+          type: number
+        receiverName:
+          type: string
+        receiverPhone:
+          type: string
+        receiverAddress:
+          type: string
+        remark:
+          type: string
+        createTime:
+          type: string
+          format: date-time
+        payTime:
+          type: string
+          format: date-time
+        shipTime:
+          type: string
+          format: date-time
+        finishTime:
+          type: string
+          format: date-time
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Item'
+      description: 订单展示对象
+    PageResultOrderVO:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int64
+        pageNum:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        pages:
+          type: integer
+          format: int32
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderVO'
+      description: 业务数据
+    RPageResultOrderVO:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          $ref: '#/components/schemas/PageResultOrderVO'
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    ROrderVO:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          $ref: '#/components/schemas/OrderVO'
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    RProductVO:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          $ref: '#/components/schemas/ProductVO'
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    RListProductVO:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          type: array
+          description: 业务数据
+          items:
+            $ref: '#/components/schemas/ProductVO'
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    RMapStringObject:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          type: object
+          additionalProperties:
+            type: object
+            description: 业务数据
+          description: 业务数据
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    CartItemVO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        productId:
+          type: integer
+          format: int64
+        productName:
+          type: string
+        mainImage:
+          type: string
+        price:
+          type: number
+        stock:
+          type: integer
+          format: int32
+        quantity:
+          type: integer
+          format: int32
+        checked:
+          type: integer
+          format: int32
+        shopId:
+          type: integer
+          format: int64
+        shopName:
+          type: string
+        unit:
+          type: string
+        origin:
+          type: string
+        productStatus:
+          type: integer
+          description: 商品当前状态，1 表示可购买
+          format: int32
+      description: 购物车行展示对象
+    RListCartItemVO:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          type: array
+          description: 业务数据
+          items:
+            $ref: '#/components/schemas/CartItemVO'
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    CategoryVO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        parentId:
+          type: integer
+          format: int64
+        name:
+          type: string
+        icon:
+          type: string
+        sort:
+          type: integer
+          format: int32
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoryVO'
+      description: 分类树节点
+    RListCategoryVO:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          type: array
+          description: 业务数据
+          items:
+            $ref: '#/components/schemas/CategoryVO'
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    RListCategory:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          type: array
+          description: 业务数据
+          items:
+            $ref: '#/components/schemas/Category'
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    CaptchaVO:
+      type: object
+      properties:
+        key:
+          type: string
+          description: 验证码标识，登录时原样回传
+        image:
+          type: string
+          description: 验证码图片（Base64）
+        enabled:
+          type: boolean
+          description: 是否启用验证码校验
+        code:
+          type: string
+          description: 验证码答案，仅开发环境回显，便于接口测试
+      description: 图形验证码
+    RCaptchaVO:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          $ref: '#/components/schemas/CaptchaVO'
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    PageResultUserVO:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int64
+        pageNum:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        pages:
+          type: integer
+          format: int32
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserVO'
+      description: 业务数据
+    RPageResultUserVO:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          $ref: '#/components/schemas/PageResultUserVO'
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+    Address:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        userId:
+          type: integer
+          format: int64
+        receiver:
+          type: string
+        phone:
+          type: string
+        province:
+          type: string
+        city:
+          type: string
+        district:
+          type: string
+        detail:
+          type: string
+        isDefault:
+          type: integer
+          format: int32
+        createTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+      description: 业务数据
+    RListAddress:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 业务状态码，200 表示成功
+          format: int32
+        message:
+          type: string
+          description: 提示信息
+        data:
+          type: array
+          description: 业务数据
+          items:
+            $ref: '#/components/schemas/Address'
+        timestamp:
+          type: string
+          description: 服务器时间
+          format: date-time
+      description: 统一返回体
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
