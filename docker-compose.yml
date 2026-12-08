@@ -1,0 +1,60 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: hometown-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD:-123456}
+      MYSQL_DATABASE: hometown_trade
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+      - --default-time-zone=+08:00
+    ports:
+      - "3307:3306"          # 宿主已占用 3306 时用 3307 访问
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./sql/hometown_trade.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${MYSQL_PASSWORD:-123456}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  api:
+    build:
+      context: ./backend
+    container_name: hometown-api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: hometown_trade
+      MYSQL_USER: root
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-123456}
+      JWT_SECRET: ${JWT_SECRET:-hometown-trade-platform-jwt-secret-key-2026}
+      UPLOAD_PATH: /app/upload
+      TZ: Asia/Shanghai
+    volumes:
+      - upload-data:/app/upload
+      - ./logs:/app/logs
+    ports:
+      - "8080:8080"
+
+  web:
+    build:
+      context: ./frontend
+    container_name: hometown-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "8081:80"
+
+volumes:
+  mysql-data:
+  upload-data:
