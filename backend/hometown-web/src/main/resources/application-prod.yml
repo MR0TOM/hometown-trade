@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+# 容器 / 生产环境：数据库连接与上传目录全部走环境变量，开启验证码，关闭 SQL 打印
+spring:
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:mysql}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:hometown_trade}?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:123456}
+
+hometown:
+  jwt:
+    secret: ${JWT_SECRET:hometown-trade-platform-jwt-secret-key-2026}
+  captcha:
+    enabled: true
+    show-code: false
+  cache:
+    type: local
+  upload:
+    path: ${UPLOAD_PATH:/app/upload}
+
+logging:
+  level:
+    com.hometown: info
+  file:
+    name: /app/logs/hometown-trade.log

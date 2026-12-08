@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+# 本地联调使用：关闭验证码校验、回显验证码答案、打印 SQL
+spring:
+  datasource:
+    username: root
+    password: 123456
+
+hometown:
+  captcha:
+    enabled: false
+    show-code: true
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+logging:
+  level:
+    com.hometown: debug
