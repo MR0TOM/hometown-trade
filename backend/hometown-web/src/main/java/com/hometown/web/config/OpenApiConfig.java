@@ -22,7 +22,7 @@ public class OpenApiConfig {
                         .title("洛邑风物 · 洛阳特色产品交易平台 API")
                         .version("1.0.0")
                         .description("Spring Boot 3 + MyBatis-Plus + MySQL 8 实现的课程设计接口文档")
-                        .contact(new Contact().name("计科 241 课程设计小组")))
+                        .contact(new Contact().name("计科 242 课程设计小组")))
                 .components(new Components().addSecuritySchemes("bearerAuth",
                         new SecurityScheme()
                                 .type(SecurityScheme.Type.HTTP)
