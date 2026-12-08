@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>系统用例图</title>
+<script src="../tools/mermaid.min.js"></script>
+<style>
+  html, body { margin:0; padding:0; background:#ffffff; }
+  body { display:inline-block; padding:26px 30px; zoom:1.7; }
+  .mermaid { font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+</style>
+</head>
+<body>
+<div class="mermaid">
+graph LR
+  buyer([买家])
+  seller([商家])
+  admin([管理员])
+
+  subgraph 洛邑风物 - 洛阳特色产品交易平台
+    u1(浏览首页与分类)
+    u2(搜索与筛选商品)
+    u3(查看商品/店铺详情)
+    u4(购物车管理)
+    u5(下单支付)
+    u6(订单跟踪与确认收货)
+    u7(评价与收藏)
+    u8(维护收货地址)
+    u9(入驻开店)
+    u10(商品上架维护)
+    u11(订单发货处理)
+    u12(评价回复)
+    u13(经营数据看板)
+    u14(店铺与商品审核)
+    u15(用户与订单管理)
+    u16(分类体系维护)
+    u17(退款处理)
+  end
+
+  buyer --> u1
+  buyer --> u2
+  buyer --> u3
+  buyer --> u4
+  buyer --> u5
+  buyer --> u6
+  buyer --> u7
+  buyer --> u8
+  u5 -.包含.-> u6
+
+  seller --> u9
+  seller --> u10
+  seller --> u11
+  seller --> u12
+  seller --> u13
+  u10 -.包含.-> u14
+
+  admin --> u14
+  admin --> u15
+  admin --> u16
+  admin --> u17
+</div>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    securityLevel: "loose",
+    themeVariables: {
+      fontFamily: "Microsoft YaHei, PingFang SC, sans-serif",
+      fontSize: "19px",
+      primaryColor: "#eef4ef",
+      primaryTextColor: "#20342b",
+      primaryBorderColor: "#2f6b4f",
+      lineColor: "#6b7d72",
+      secondaryColor: "#faf6ee",
+      tertiaryColor: "#ffffff"
+    },
+    flowchart: { curve: "basis", nodeSpacing: 40, rankSpacing: 58, padding: 12, useMaxWidth: false },
+    er: { entityPadding: 14, minEntityWidth: 150, useMaxWidth: false },
+    themeCSS: ".node rect, .node polygon { rx: 8; } svg { max-width: none !important; }"
+  });
+</script>
+</body>
+</html>

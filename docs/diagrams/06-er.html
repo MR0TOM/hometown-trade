@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>数据库 ER 图</title>
+<script src="../tools/mermaid.min.js"></script>
+<style>
+  html, body { margin:0; padding:0; background:#ffffff; }
+  body { display:inline-block; padding:26px 30px; zoom:1.7; }
+  .mermaid { font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+</style>
+</head>
+<body>
+<div class="mermaid">
+erDiagram
+  SYS_USER ||--o{ SHOP : "开店"
+  SYS_USER ||--o{ ADDRESS : "维护"
+  SYS_USER ||--o{ CART : "加购"
+  SYS_USER ||--o{ ORDERS : "下单"
+  SYS_USER ||--o{ FAVORITE : "收藏"
+  SYS_USER ||--o{ REVIEW : "评价"
+  SYS_USER ||--o{ SYS_USER_ROLE : "拥有"
+  SYS_ROLE ||--o{ SYS_USER_ROLE : "分配给"
+  SHOP ||--o{ PRODUCT : "上架"
+  SHOP ||--o{ ORDERS : "承接"
+  CATEGORY ||--o{ PRODUCT : "归类"
+  CATEGORY ||--o{ CATEGORY : "父子"
+  PRODUCT ||--o{ PRODUCT_IMAGE : "详情图"
+  PRODUCT ||--o{ CART : "被加购"
+  PRODUCT ||--o{ ORDER_ITEM : "成交"
+  PRODUCT ||--o{ REVIEW : "被评价"
+  PRODUCT ||--o{ FAVORITE : "被收藏"
+  ORDERS ||--o{ ORDER_ITEM : "包含"
+  ORDERS ||--o{ PAYMENT : "支付流水"
+  ORDERS ||--o{ REVIEW : "关联评价"
+
+  SYS_USER {
+    bigint id PK
+    varchar username
+    varchar password
+    varchar nickname
+    varchar role_code
+    tinyint status
+  }
+  SHOP {
+    bigint id PK
+    bigint owner_id FK
+    varchar name
+    varchar province
+    varchar city
+    varchar intro
+    tinyint status
+  }
+  PRODUCT {
+    bigint id PK
+    bigint shop_id FK
+    bigint category_id FK
+    varchar name
+    decimal price
+    int stock
+    int sales
+    varchar origin
+    tinyint status
+  }
+  ORDERS {
+    bigint id PK
+    varchar order_no
+    bigint user_id FK
+    bigint shop_id FK
+    decimal total_amount
+    decimal pay_amount
+    decimal freight
+    tinyint status
+  }
+  ORDER_ITEM {
+    bigint id PK
+    bigint order_id FK
+    bigint product_id FK
+    decimal price
+    int quantity
+    decimal subtotal
+  }
+  PAYMENT {
+    bigint id PK
+    bigint order_id FK
+    varchar pay_no
+    decimal amount
+    tinyint pay_type
+    tinyint status
+  }
+  REVIEW {
+    bigint id PK
+    bigint order_id FK
+    bigint product_id FK
+    bigint user_id FK
+    tinyint rating
+    varchar content
+    varchar reply
+  }
+  CART {
+    bigint id PK
+    bigint user_id FK
+    bigint product_id FK
+    int quantity
+    tinyint checked
+  }
+  FAVORITE {
+    bigint id PK
+    bigint user_id FK
+    bigint product_id FK
+  }
+  ADDRESS {
+    bigint id PK
+    bigint user_id FK
+    varchar receiver_name
+    varchar receiver_phone
+    varchar detail
+    tinyint is_default
+  }
+  CATEGORY {
+    bigint id PK
+    bigint parent_id
+    varchar name
+    int sort
+  }
+  PRODUCT_IMAGE {
+    bigint id PK
+    bigint product_id FK
+    varchar image_url
+    int sort
+  }
+  SYS_ROLE {
+    bigint id PK
+    varchar role_code
+    varchar role_name
+  }
+  SYS_USER_ROLE {
+    bigint id PK
+    bigint user_id FK
+    bigint role_id FK
+  }
+</div>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    securityLevel: "loose",
+    themeVariables: {
+      fontFamily: "Microsoft YaHei, PingFang SC, sans-serif",
+      fontSize: "19px",
+      primaryColor: "#eef4ef",
+      primaryTextColor: "#20342b",
+      primaryBorderColor: "#2f6b4f",
+      lineColor: "#6b7d72",
+      secondaryColor: "#faf6ee",
+      tertiaryColor: "#ffffff"
+    },
+    flowchart: { curve: "basis", nodeSpacing: 40, rankSpacing: 58, padding: 12, useMaxWidth: false },
+    er: { entityPadding: 14, minEntityWidth: 150, useMaxWidth: false },
+    themeCSS: ".node rect, .node polygon { rx: 8; } svg { max-width: none !important; }"
+  });
+</script>
+</body>
+</html>

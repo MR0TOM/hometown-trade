@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>商家发货流程图</title>
+<script src="../tools/mermaid.min.js"></script>
+<style>
+  html, body { margin:0; padding:0; background:#ffffff; }
+  body { display:inline-block; padding:26px 30px; zoom:1.7; }
+  .mermaid { font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+</style>
+</head>
+<body>
+<div class="mermaid">
+flowchart TD
+  A([商家登录商家工作台]) --> B[进入订单处理页]
+  B --> C[按状态筛选待发货订单]
+  C --> D[查看订单详情抽屉<br/>核对收货信息与商品]
+  D --> E{库存与地址是否可用}
+  E -- 否 --> E1[联系买家修改地址<br/>或申请退款]
+  E -- 是 --> F[点击发货按钮]
+  F --> G[POST /api/seller/orders/id/ship]
+  G --> H{校验订单归属与状态}
+  H -- 不通过 --> H1[返回业务异常提示]
+  H -- 通过 --> I[订单状态 1 变为 2 待收货<br/>记录 ship_time]
+  I --> J[买家收到货后点击确认收货]
+  J --> K[订单状态 3 已完成]
+  K --> L[买家对商品评价]
+  L --> M[商家在评价回复页回复]
+  M --> N([交易闭环完成])
+</div>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    securityLevel: "loose",
+    themeVariables: {
+      fontFamily: "Microsoft YaHei, PingFang SC, sans-serif",
+      fontSize: "19px",
+      primaryColor: "#eef4ef",
+      primaryTextColor: "#20342b",
+      primaryBorderColor: "#2f6b4f",
+      lineColor: "#6b7d72",
+      secondaryColor: "#faf6ee",
+      tertiaryColor: "#ffffff"
+    },
+    flowchart: { curve: "basis", nodeSpacing: 40, rankSpacing: 58, padding: 12, useMaxWidth: false },
+    er: { entityPadding: 14, minEntityWidth: 150, useMaxWidth: false },
+    themeCSS: ".node rect, .node polygon { rx: 8; } svg { max-width: none !important; }"
+  });
+</script>
+</body>
+</html>

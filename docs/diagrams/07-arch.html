@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>系统架构图</title>
+<script src="../tools/mermaid.min.js"></script>
+<style>
+  html, body { margin:0; padding:0; background:#ffffff; }
+  body { display:inline-block; padding:26px 30px; zoom:1.7; }
+  .mermaid { font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+</style>
+</head>
+<body>
+<div class="mermaid">
+flowchart LR
+  subgraph 客户端
+    PC[浏览器 / 移动端 H5]
+  end
+  subgraph 前端 SPA
+    V[Vue 3 + Vite]
+    P[Pinia 状态]
+    E[Element Plus 组件]
+    R[Vue Router hash 模式]
+  end
+  subgraph 网关与安全
+    N[Nginx 静态资源与反向代理]
+    J[JWT 拦截器 / 角色注解]
+  end
+  subgraph 后端 Spring Boot 3
+    C[Controller 层]
+    S[Service 业务层]
+    D[DAO MyBatis-Plus]
+    X[全局异常 / 统一返回 R]
+  end
+  subgraph 数据与文件
+    M[(MySQL 8 十四张表)]
+    F[/本地 upload 目录/]
+    K[(本地缓存 Caffeine 风格实现)]
+  end
+
+  PC --> V
+  V --> P
+  V --> E
+  V --> R
+  V -- Axios /api --> N
+  N --> J
+  J --> C
+  C --> S
+  S --> D
+  D --> M
+  S --> F
+  S --> K
+  C --> X
+</div>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    securityLevel: "loose",
+    themeVariables: {
+      fontFamily: "Microsoft YaHei, PingFang SC, sans-serif",
+      fontSize: "19px",
+      primaryColor: "#eef4ef",
+      primaryTextColor: "#20342b",
+      primaryBorderColor: "#2f6b4f",
+      lineColor: "#6b7d72",
+      secondaryColor: "#faf6ee",
+      tertiaryColor: "#ffffff"
+    },
+    flowchart: { curve: "basis", nodeSpacing: 40, rankSpacing: 58, padding: 12, useMaxWidth: false },
+    er: { entityPadding: 14, minEntityWidth: 150, useMaxWidth: false },
+    themeCSS: ".node rect, .node polygon { rx: 8; } svg { max-width: none !important; }"
+  });
+</script>
+</body>
+</html>

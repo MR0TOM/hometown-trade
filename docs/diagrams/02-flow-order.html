@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>下单支付流程图</title>
+<script src="../tools/mermaid.min.js"></script>
+<style>
+  html, body { margin:0; padding:0; background:#ffffff; }
+  body { display:inline-block; padding:26px 30px; zoom:1.7; }
+  .mermaid { font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+</style>
+</head>
+<body>
+<div class="mermaid">
+flowchart TD
+  A([买家在购物车勾选商品]) --> B[点击去结算]
+  B --> C[填写/选择收货地址<br/>并核对费用明细]
+  C --> D{是否已登录}
+  D -- 否 --> D1[跳转登录页]
+  D1 --> C
+  D -- 是 --> E[POST /api/orders 提交订单]
+  E --> F[按店铺拆单<br/>生成订单主表与明细]
+  F --> G[扣减商品库存<br/>累加销量]
+  G --> H[清空已结算购物车行]
+  H --> I[计算运费：满 99 包邮，否则 6 元]
+  I --> J[订单状态 0 待付款]
+  J --> K{是否立即支付}
+  K -- 是 --> L[POST /api/orders/id/pay]
+  L --> M[写入支付流水<br/>订单状态 1 待发货]
+  K -- 否 --> N[24 小时未支付自动取消]
+  M --> O([进入订单详情等待商家发货])
+  N --> P[订单状态 4 已取消]
+</div>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    securityLevel: "loose",
+    themeVariables: {
+      fontFamily: "Microsoft YaHei, PingFang SC, sans-serif",
+      fontSize: "19px",
+      primaryColor: "#eef4ef",
+      primaryTextColor: "#20342b",
+      primaryBorderColor: "#2f6b4f",
+      lineColor: "#6b7d72",
+      secondaryColor: "#faf6ee",
+      tertiaryColor: "#ffffff"
+    },
+    flowchart: { curve: "basis", nodeSpacing: 40, rankSpacing: 58, padding: 12, useMaxWidth: false },
+    er: { entityPadding: 14, minEntityWidth: 150, useMaxWidth: false },
+    themeCSS: ".node rect, .node polygon { rx: 8; } svg { max-width: none !important; }"
+  });
+</script>
+</body>
+</html>

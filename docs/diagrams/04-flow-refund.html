@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>退款处理流程图</title>
+<script src="../tools/mermaid.min.js"></script>
+<style>
+  html, body { margin:0; padding:0; background:#ffffff; }
+  body { display:inline-block; padding:26px 30px; zoom:1.7; }
+  .mermaid { font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+</style>
+</head>
+<body>
+<div class="mermaid">
+flowchart TD
+  A([买家在订单详情发起退款]) --> B{订单当前状态}
+  B -- 待付款 --> B1[直接取消订单<br/>状态置 4]
+  B -- 待发货或待收货 --> C[订单状态置 5 退款中]
+  C --> D[管理员在订单管理看到退款申请]
+  D --> E{审核退款}
+  E -- 驳回 --> E1[订单回退至原状态<br/>通知买家]
+  E -- 同意 --> F[POST /api/admin/orders/id/refund]
+  F --> G[写入退款支付流水<br/>订单状态置 6 已退款]
+  G --> H[回补商品库存]
+  H --> I([退款完成，买家可在订单列表查看])
+</div>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    securityLevel: "loose",
+    themeVariables: {
+      fontFamily: "Microsoft YaHei, PingFang SC, sans-serif",
+      fontSize: "19px",
+      primaryColor: "#eef4ef",
+      primaryTextColor: "#20342b",
+      primaryBorderColor: "#2f6b4f",
+      lineColor: "#6b7d72",
+      secondaryColor: "#faf6ee",
+      tertiaryColor: "#ffffff"
+    },
+    flowchart: { curve: "basis", nodeSpacing: 40, rankSpacing: 58, padding: 12, useMaxWidth: false },
+    er: { entityPadding: 14, minEntityWidth: 150, useMaxWidth: false },
+    themeCSS: ".node rect, .node polygon { rx: 8; } svg { max-width: none !important; }"
+  });
+</script>
+</body>
+</html>
