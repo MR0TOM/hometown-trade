@@ -28,7 +28,7 @@
         </el-form-item>
         <el-form-item v-if="captcha.enabled" label="验证码" prop="code">
           <div class="captcha-row">
-            <el-input v-model="form.code" size="large" placeholder="请输入验证码" />
+            <el-input v-model="form.captchaCode" size="large" placeholder="请输入验证码" />
             <img v-if="captcha.image" :src="captcha.image" class="captcha-img" @click="loadCaptcha" />
           </div>
           <small v-if="captcha.showCode" class="dev-code">开发模式验证码：{{ captcha.showCode }}</small>
@@ -71,7 +71,7 @@ const formRef = ref()
 const loading = ref(false)
 const captcha = reactive({ enabled: false, image: '', key: '', showCode: '' })
 
-const form = reactive({ username: '', password: '', code: '', captchaKey: '' })
+const form = reactive({ username: '', password: '', captchaCode: '', captchaKey: '' })
 const rules = {
   username: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
   password: [{ required: true, message: '请输入密码', trigger: 'blur' }]
@@ -86,7 +86,7 @@ async function loadCaptcha() {
   captcha.key = res.data.key
   captcha.showCode = res.data.code || ''
   form.captchaKey = res.data.key
-  form.code = ''
+  form.captchaCode = ''
 }
 
 function fill(username, password) {
